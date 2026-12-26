@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "device-info",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "设备概览",
+        "category": "设备",
+        "icon": "i",
+        "description": "查看设备型号、Android 版本与系统 API 级别。",
+        "kind": "adb",
+        "body": "adb shell getprop ro.product.model\nadb shell getprop ro.build.version.release\nadb shell getprop ro.build.version.sdk"
+      }
+    },
+    {
+      "id": "screenshot",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "保存截图",
+        "category": "屏幕",
+        "icon": "▣",
+        "description": "截取当前屏幕，将 PNG 拉取到所选电脑文件夹。设备保留最近一次截图。",
+        "kind": "adb",
+        "body": "adb shell screencap -p /sdcard/ADShare-shot.png\nadb pull /sdcard/ADShare-shot.png {{dir:保存到}}"
+      }
+    },
+    {
+      "id": "screen-record",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "一键录屏",
+        "category": "屏幕",
+        "icon": "◉",
+        "description": "选择时长和画质，录制完成后导出到电脑。设备同名录像会被替换。",
+        "kind": "adb",
+        "body": "adb shell screenrecord --time-limit {{text:seconds}} --bit-rate {{text:rate}} /sdcard/ADShare-record.mp4\nadb pull /sdcard/ADShare-record.mp4 {{dir:保存到}}",
+        "fields": [
+          {
+            "key": "text:seconds",
+            "label": "录制时长（秒）",
+            "type": "number",
+            "min": 1,
+            "max": 120,
+            "default": "30"
+          },
+          {
+            "key": "text:rate",
+            "label": "画质",
+            "type": "select",
+            "default": "8000000",
+            "options": [
+              {
+                "label": "流畅 · 4 Mbps",
+                "value": "4000000"
+              },
+              {
+                "label": "标准 · 8 Mbps",
+                "value": "8000000"
+              },
+              {
+                "label": "高清 · 16 Mbps",
+                "value": "16000000"
+              }
+            ]
+          },
+          {
+            "key": "dir:保存到",
+            "label": "电脑保存目录",
+            "type": "dir"
+          }
+        ]
+      }
+    },
+    {
+      "id": "battery",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "电池状态",
+        "category": "设备",
+        "icon": "ϟ",
+        "description": "查看电量、供电方式和电池温度。",
+        "kind": "adb",
+        "body": "adb shell dumpsys battery"
+      }
+    },
+    {
+      "id": "install-apk",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "安装 APK",
+        "category": "应用",
+        "icon": "↓",
+        "description": "选择电脑上的 APK 并安装到当前设备，允许覆盖安装。",
+        "kind": "adb",
+        "body": "adb install -r {{file:安装包}}"
+      }
+    },
+    {
+      "id": "third-party",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "第三方应用",
+        "category": "应用",
+        "icon": "⊞",
+        "description": "列出当前设备安装的第三方应用包名。",
+        "kind": "adb",
+        "body": "adb shell pm list packages -3"
+      }
+    },
+    {
+      "id": "foreground",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "前台应用",
+        "category": "应用",
+        "icon": "◎",
+        "description": "显示当前窗口所属的应用与 Activity。",
+        "kind": "adb",
+        "body": "adb shell dumpsys window | grep -E \"mCurrentFocus|mFocusedApp\""
+      }
+    },
+    {
+      "id": "package-path",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "应用路径",
+        "category": "应用",
+        "icon": "⌕",
+        "description": "根据包名查找设备上的安装路径。",
+        "kind": "adb",
+        "body": "adb shell pm path {{text:包名}}"
+      }
+    },
+    {
+      "id": "push-file",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "推送文件",
+        "category": "文件",
+        "icon": "↑",
+        "description": "把所选文件复制到设备的 Download 目录。",
+        "kind": "adb",
+        "body": "adb push {{file:文件}} /sdcard/Download/"
+      }
+    },
+    {
+      "id": "pull-files",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "拉取文件",
+        "category": "文件",
+        "icon": "↓",
+        "description": "将设备上的文件或目录复制到电脑。",
+        "kind": "adb",
+        "body": "adb pull {{text:设备路径}} {{dir:保存到}}"
+      }
+    },
+    {
+      "id": "disk",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "存储空间",
+        "category": "设备",
+        "icon": "◫",
+        "description": "查看设备可用空间和分区占用。",
+        "kind": "adb",
+        "body": "adb shell df -h /data /sdcard"
+      }
+    },
+    {
+      "id": "display-info",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "屏幕尺寸",
+        "category": "屏幕",
+        "icon": "▤",
+        "description": "检查分辨率与显示密度。",
+        "kind": "adb",
+        "body": "adb shell wm size\nadb shell wm density"
+      }
+    },
+    {
+      "id": "show-touches",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "触摸提示",
+        "category": "屏幕",
+        "icon": "◌",
+        "description": "开启或关闭屏幕触摸位置提示。",
+        "kind": "adb",
+        "body": "adb shell settings put system show_touches {{text:enabled}}",
+        "fields": [
+          {
+            "key": "text:enabled",
+            "label": "显示触摸位置",
+            "type": "switch",
+            "default": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recent-log",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "最近日志",
+        "category": "调试",
+        "icon": "≡",
+        "description": "读取指定行数的最近日志，显示后立即结束。",
+        "kind": "adb",
+        "body": "adb logcat -d -t {{text:lines}}",
+        "fields": [
+          {
+            "key": "text:lines",
+            "type": "number",
+            "label": "日志行数",
+            "min": 1,
+            "max": 500,
+            "default": "100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "home",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "返回桌面",
+        "category": "设备",
+        "icon": "⌂",
+        "description": "向目标设备发送主页按键。",
+        "kind": "adb",
+        "body": "adb shell input keyevent 3"
+      }
+    },
+    {
+      "id": "uptime",
+      "version": 1,
+      "changes": "首次发布",
+      "action": {
+        "name": "运行时间",
+        "category": "调试",
+        "icon": "◷",
+        "description": "查看开机时长与系统负载。",
+        "kind": "adb",
+        "body": "adb shell uptime"
+      }
+    }
+  ]
+}
